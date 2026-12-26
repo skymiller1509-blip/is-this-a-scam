@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is This a Scam? 🕵️</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#07070f;--card:#12121f;--line:#25253a;--txt:#f2f2ff;--mut:#9a9ab8;--red:#ff3b5c;--grn:#22e29b;--amb:#ffb020;--blu:#5b8cff;--vio:#b46bff}
+body{font:16px/1.5 ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);min-height:100vh;
+  background:radial-gradient(1200px 600px at 10% -10%,#2b1460 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#0f3b6b 0%,transparent 55%),var(--bg);overflow-x:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.phone{margin:0 auto}}
+h1{font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.03em;font-weight:900}
+h1 .q{background:linear-gradient(90deg,var(--red),var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;margin:16px 0 22px;max-width:520px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#cfd0ff;background:#ffffff10;border:1px solid #ffffff1c;padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.pill b{color:var(--grn)}
+.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px;max-width:560px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;transition:.35s;position:relative;overflow:hidden}
+.agent .av{font-size:28px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#ffffff0d;flex:none;transition:.35s}
+.agent b{display:block;font-size:15px}.agent small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
+.agent .st{position:absolute;top:10px;right:12px;font-size:12px;color:var(--mut)}
+.agent.on{border-color:var(--blu);box-shadow:0 0 0 1px var(--blu),0 10px 40px -10px #5b8cff88;transform:translateY(-3px)}
+.agent.on .av{background:#5b8cff33;animation:bob .6s ease-in-out infinite alternate}
+.agent.done{border-color:#22e29b66}.agent.done .av{background:#22e29b22}
+.agent.on::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff14 50%,transparent 70%);animation:sweep 1s linear infinite}
+@keyframes bob{to{transform:translateY(-4px) rotate(-6deg)}}@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.phone{width:400px;max-width:100%;background:#0c0c16;border:10px solid #1b1b2b;border-radius:44px;box-shadow:0 40px 100px -30px #000,inset 0 0 0 1px #2a2a40;overflow:hidden;position:relative}
+.notch{height:28px;display:flex;justify-content:center;align-items:center}.notch i{width:110px;height:22px;background:#1b1b2b;border-radius:0 0 16px 16px;display:block}
+.chathead{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;border-bottom:1px solid #1f1f30}
+.chathead .dp{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#444,#222);display:grid;place-items:center}
+.chathead b{font-size:15px}.chathead small{display:block;color:var(--mut);font-size:12px}
+.chat{height:440px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.b{max-width:85%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.4;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.in{background:#23233a;align-self:flex-start;border-bottom-left-radius:6px}
+.out{background:linear-gradient(135deg,#5b8cff,#8a5bff);align-self:flex-end;border-bottom-right-radius:6px}
+.sys{align-self:center;color:var(--mut);font-size:12px;background:#ffffff08;padding:5px 10px;border-radius:99px}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
+.verdict{align-self:stretch;background:#15152a;border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;animation:pop .4s}
+.stamp{display:inline-block;font-weight:900;font-size:30px;letter-spacing:.06em;padding:4px 16px;border:4px solid;border-radius:10px;transform:rotate(-8deg);animation:slam .45s cubic-bezier(.3,1.8,.5,1) both;text-transform:uppercase}
+@keyframes slam{0%{transform:scale(3) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.s-red{color:var(--red);border-color:var(--red);text-shadow:0 0 20px #ff3b5c88}.s-amb{color:var(--amb);border-color:var(--amb)}.s-grn{color:var(--grn);border-color:var(--grn)}
+.conf{float:right;color:var(--mut);font-size:12px;margin-top:8px}
+.meter{height:8px;background:#ffffff10;border-radius:99px;margin:12px 0 10px;overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;width:0;transition:width 1s ease}
+.verdict h4{font-size:17px;margin:6px 0 8px}
+.sec{margin-top:12px}.sec .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.flag{display:flex;gap:8px;font-size:14px;margin:5px 0}.flag::before{content:"🚩"}
+.do{display:flex;gap:8px;font-size:14px;margin:5px 0}.do::before{content:"👉"}
+.ok{display:flex;gap:8px;font-size:14px;margin:5px 0}.ok::before{content:"🛡️"}
+.quote{background:#ff3b5c14;border-left:3px solid var(--red);padding:6px 10px;border-radius:8px;font-size:13.5px;margin:6px 0}
+.quote em{color:#ffb3c0}.quote small{display:block;color:var(--mut)}
+.lnk{font-family:ui-monospace,monospace;font-size:12.5px;background:#ffffff08;border-radius:10px;padding:8px 10px;margin:6px 0;word-break:break-all}
+.lnk span{display:block;font-family:inherit;color:#ffc2cc;font-size:12px;margin-top:3px}
+.reply{background:#5b8cff1a;border:1px dashed #5b8cff66;border-radius:12px;padding:8px 10px;font-size:14px}
+details{margin-top:12px;color:var(--mut);font-size:12px}details pre{white-space:pre-wrap;font-size:11.5px;color:#8ff0c8;margin-top:6px}
+.composer{border-top:1px solid #1f1f30;padding:10px;display:flex;gap:8px;align-items:flex-end;background:#0c0c16}
+.composer textarea{flex:1;resize:none;height:64px;background:#1a1a2b;color:var(--txt);border:1px solid #2a2a40;border-radius:16px;padding:10px 12px;font:14px system-ui;outline:none}
+.composer textarea:focus{border-color:var(--blu)}
+.send{width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--red),var(--amb));color:#fff;font-size:22px;cursor:pointer;flex:none;transition:.2s}
+.send:hover{transform:scale(1.08) rotate(-8deg)}.send:disabled{opacity:.5;transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;max-width:560px}
+.chip{background:#ffffff0c;border:1px solid #ffffff1f;color:var(--txt);border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.2s}
+.chip:hover{background:#ffffff1c;transform:translateY(-2px)}
+.hint{color:var(--mut);font-size:13px;margin-top:6px}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.flash-red{box-shadow:0 0 0 2px var(--red),0 0 80px -10px var(--red)!important}.flash-grn{box-shadow:0 0 0 2px var(--grn),0 0 80px -10px var(--grn)!important}
+footer{grid-column:1/-1;color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+ <section>
+  <div class="pill">🔒 We <b>never</b> open the links you paste</div>
+  <h1>Is this<br><span class="q">a scam?</span></h1>
+  <p class="lead">Got a weird text, email or WhatsApp message? Drop it into the phone. Four AI detectives investigate it and tell you in plain words what's going on and what to do.</p>
+  <div class="agents">
+   <div class="agent" id="a0"><div class="av">🔗</div><div><b>Link Inspector</b><small>Spots fake look-alike links without clicking</small></div><span class="st"></span></div>
+   <div class="agent" id="a1"><div class="av">🧠</div><div><b>Pattern Spotter</b><small>Knows every classic scam script</small></div><span class="st"></span></div>
+   <div class="agent" id="a2"><div class="av">☎️</div><div><b>Verifier</b><small>Shows the safe way to double-check</small></div><span class="st"></span></div>
+   <div class="agent" id="a3"><div class="av">👵</div><div><b>Explainer</b><small>Gives a verdict your grandma gets</small></div><span class="st"></span></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="hint">↑ Tap a real-style example, or paste your own message into the phone.</div>
+ </section>
+ <div class="phone" id="phone">
+  <div class="notch"><i></i></div>
+  <div class="chathead"><div class="dp">❓</div><div><b>Unknown number</b><small>+234 •••• ••• 0192</small></div></div>
+  <div class="chat" id="chat"><div class="sys">Paste a message below and hit 🔍</div></div>
+  <div class="composer"><textarea id="msg" placeholder="Paste the suspicious message…"></textarea><button class="send" id="go" title="Check it">🔍</button></div>
+ </div>
+ <footer>Built for ForgeHacks Dec 2026 · 4 AI agents · LangGraph + Groq · Not a substitute for your bank's official advice.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);const chat=$('chat');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const add=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+fetch('/api/samples').then(r=>r.json()).then(s=>s.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=x.title;b.onclick=()=>{$('msg').value=x.text;run()};$('chips').appendChild(b)}));
+$('go').onclick=run;$('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}});
+function agents(state){for(let i=0;i<4;i++){const a=$('a'+i);a.classList.remove('on','done');a.querySelector('.st').textContent='';if(state==='reset')continue}}
+async function animateAgents(done){
+  const lines=['checking links…','reading the wording…','finding the safe route…','writing the verdict…'];
+  for(let i=0;i<4;i++){const a=$('a'+i);a.classList.add('on');
+    add('sys',['🔗','🧠','☎️','👵'][i]+' '+lines[i]);
+    if(i<3){await Promise.race([sleep(900),done.then(()=>sleep(250))])}else{await done}
+    a.classList.remove('on');a.classList.add('done');a.querySelector('.st').textContent='✓'}
+}
+async function run(){
+  const m=$('msg').value.trim();if(!m)return;$('go').disabled=true;$('msg').value='';
+  chat.innerHTML='';agents('reset');$('phone').classList.remove('flash-red','flash-grn');
+  add('b in',esc(m));await sleep(400);add('b out','Is this a scam? 🤔');
+  let data;const req=fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})}).then(r=>r.json()).then(d=>data=d);
+  try{await animateAgents(req)}catch(e){add('sys','Something went wrong, please try again.');$('go').disabled=false;return}
+  render(data);$('go').disabled=false;
+}
+function render(d){
+  const v=d.verdict,L=(v.label||'Not sure'),bad=/scam/i.test(L),safe=/safe/i.test(L);
+  const cls=bad?'s-red':safe?'s-grn':'s-amb',col=bad?'var(--red)':safe?'var(--grn)':'var(--amb)';
+  let h=`<span class="stamp ${cls}">${safe?'✓ ':''}${esc(L)}</span><span class="conf">${Math.round((v.confidence||0)*100)}% sure</span>
+  <div class="meter"><i id="mt" style="background:${col}"></i></div><h4>${esc(v.headline)}</h4>`;
+  if(v.red_flags?.length&&!safe) h+=`<div class="sec"><div class="t">Red flags</div>${v.red_flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')}</div>`;
+  if(d.patterns.tactics?.length) h+=`<div class="sec"><div class="t">Caught red-handed</div>${d.patterns.tactics.map(t=>`<div class="quote"><b>${esc(t.name)}</b>: <em>"${esc(t.quote)}"</em><small>${esc(t.why)}</small></div>`).join('')}</div>`;
+  if(d.links.length) h+=`<div class="sec"><div class="t">Links (never opened)</div>${d.links.map(l=>`<div class="lnk">${esc(l.url)}${l.flags.length?l.flags.map(f=>`<span>⚠️ ${esc(f)}</span>`).join(''):'<span style="color:#8ff0c8">✅ No warning signs</span>'}</div>`).join('')}</div>`;
+  if(v.do_now?.length) h+=`<div class="sec"><div class="t">Do this now</div>${v.do_now.map(x=>`<div class="do">${esc(x)}</div>`).join('')}</div>`;
+  if(d.verify.steps?.length) h+=`<div class="sec"><div class="t">Check it safely</div>${d.verify.steps.map(x=>`<div class="ok">${esc(x)}</div>`).join('')}</div>`;
+  h+=`<div class="sec"><div class="t">${v.safe_reply?'If you reply':'Reply?'}</div><div class="reply">${v.safe_reply?esc(v.safe_reply):"Don't reply. Block and delete. 🚫"}</div></div>`;
+  if(v.guardrail) h+=`<div class="sec" style="font-size:12px;color:var(--mut)">🛡️ ${esc(v.guardrail)}</div>`;
+  h+=`<details><summary>See how the agents decided</summary><pre>${esc(d.log.join('\n'))}</pre></details>`;
+  const vd=add('verdict',h);setTimeout(()=>{const mt=$('mt');if(mt)mt.style.width=Math.round((v.confidence||0)*100)+'%'},60);
+  const p=$('phone');p.classList.add(bad?'flash-red':'flash-grn');if(bad){p.classList.add('shake');setTimeout(()=>p.classList.remove('shake'),600)}
+  setTimeout(()=>chat.scrollTop=vd.offsetTop-90,120);
+}
+</script></body></html>

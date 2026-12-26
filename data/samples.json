@@ -1,0 +1,8 @@
+[
+  {"title": "Fake bank alert", "text": "Dear Customer, your GTBank account has been restricted due to BVN mismatch. Click http://gtbank-verify-bvn.online/update within 24 hours or your account will be permanently blocked."},
+  {"title": "Job offer with a fee", "text": "Congratulations! You have been selected for a remote Data Entry job paying $1,200 weekly. To start, pay a one-time registration fee of N15,000 to secure your slot. Reply YES now, slots are limited."},
+  {"title": "Parcel release fee", "text": "DHL: Your package is held at customs. Pay N4,500 clearance fee to release it today: bit.ly/dhl-ng-release"},
+  {"title": "Mum, new number", "text": "Hi Mum, this is my new number, my phone fell in water. Please don't call, I can't talk now. Can you send me 50k urgently for something, I'll pay back tomorrow."},
+  {"title": "Crypto doubling", "text": "Binance Official Giveaway: send 0.1 BTC to the wallet below and receive 0.2 BTC back instantly! Offer ends tonight. www.binance-promo2x.xyz"},
+  {"title": "Real OTP (safe)", "text": "Your Paystack verification code is 482913. It expires in 10 minutes. Never share this code with anyone, including Paystack staff."}
+]
